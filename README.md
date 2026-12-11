@@ -27,7 +27,7 @@ img/ilustracao.svg  ilustração da lição
 - **"Continuar a trilha":** como não existe uma próxima lição neste desafio, o botão apenas mostra um aviso de que aqui o app abriria a próxima lição.
 - **Ordem das alternativas mantida como no enunciado:** a alternativa correta é sempre a letra b. Mantive para ficar fiel ao texto fornecido (embaralhar as alternativas seria uma melhoria possível).
 - **Layout:** do computador, o texto e quiz ficam lado a lado, em telas com menos de 768 px, tudo vai para uma coluna.
-- **Ilustração:**  
+- **Ilustração:**  não incluí uma ilustração nesta entrega, priorizei o quiz, a acessibilidade e o relatório de testes dentro do tempo disponível. Se houvesse, ela ficaria entre o título e o texto da lição, com o `alt` descritivo.
 - **Sem armazenamento de dados:** nada é salvo; o quiz recomeça ao recarregar a página.
 
 ## 3. Acessibilidade (Parte 2)
@@ -53,14 +53,52 @@ Lista do que foi feito na tela:
 
 Página testada: `pagina_teste.html` ("Simulador de meta de poupança").
 
+- defeito 1
+a. título do problema: página não consegue se adaptar ao celular
+b. passos para reproduzir: abrir a página no Chrome; clicar o botão do teclado "F12" ou abrir em um celular
+c. resultado esperado: esperavasse que o conteúdo se adapte ao tamanho da tela do celular, ou seja, que o conteúdo "caisse" para a vertical sem uma rolagem horizontal. 
+d. resultado obtido: a página parece cortada, só é possivel acessá-la através da rolagem horizontal.
+e. gravidade (baixa, média ou alta): alta
+f. dispositivo ou navegador usado: computador, Chrome (com o botao F12 acionado)
+
+- defeito 2
+a. título do problema: aceita valores negativos e zeros
+b. passos para reproduzir: nos campos "valor da meta" e "quanto você guarda por semana", coloque números negativos ou 0.
+c. resultado esperado: um aviso pedindo valores maiores que zero.
+d. resultado obtido: no campo "valor semanal", ao colocar 0, aparece "Infinity semanas", com uma meta negativa, aparece um número negativo de semanas. Ao colocar numeros negativos, por exemplo no primeiro campo, o resultado também fica negativo
+e. gravidade (baixa, média ou alta): alta
+f. dispositivo ou navegador usado: computador, Chrome 
+
+- defeito 3:
+a. título do problema: as semanas são arredondadas para baixo
+b. passos para reproduzir: ao colocar uma meta de 100, e colocar no segundo campo o número 40.
+c. resultado esperado: o resultado esperado seria 3, pois em 2 semanas não seria possivel atingir os 100 de meta, o usuário, teoricamente, teria apenas 80.
+d. resultado obtido: o resultado mostrou uma semana a menos que a realmente necessária
+e. gravidade (baixa, média ou alta): alta
+f. dispositivo ou navegador usado: computador, Chrome 
+
+- defeito 4:
+a. título do problema: o resultado não é limpo
+b. passos para reproduzir: depois de calcular uma meta, o resultado é obtido, ao clicar em "limpar"
+c. resultado esperado: tudo é inteiramente apagado, o resultado também deve ser incluido
+d. resultado obtido: os campos são apagados, porém, a mensagem com o último resultado continua na tela
+e. gravidade (baixa, média ou alta): méid
+f. dispositivo ou navegador usado:
+
+- defeito 5:
+a. título do problema: o link não abre nenhuma página
+b. passos para reproduzir: clicar no link "ver dicas de economia"
+c. resultado esperado: abrir uma páginas com as respectivas dicas
+d. resultado obtido: a página não é encontrada pelo navegador
+e. gravidade (baixa, média ou alta): baixa
+f. dispositivo ou navegador usado: computador, Chrome
+
 
 
 Usei IA neste desafio? (X) Sim ( ) Não
 
 | Parte do desafio | Ferramenta de IA (nome e versão) | Para que usei | O que mudei ou conferi depois |
 |---|---|---|---|
-
-| Quiz | Claude (Anthropic), Claude Sonnet 5.5 | Revisar meu `script.js`, apontar erros e verficar se a resposta do problema estava correta | testei o fluxo todo e ajustei as regras de negócio |
-| Estilo e responsividade | Claude (Anthropic), Claude Sonnet 5.5 | Gerar o `style.css` e ajustá-lo para o layout do computador como base | filtrei estilizações desnecessárias e fiz testes tanto para o computador e celular |
-| README | Claude (Anthropic), Claude Sonnet 5.5 | Adaptar meu texto a um formato mais limpo, próprio para o README| conferi o formato do documento e o texto |
-
+| Quiz | claude (Anthropic) — claude Sonnet 5.5 | revisar meu `script.js`, identificar possíveis erros e verificar a lógica das respostas | testei todo o fluxo do quiz e ajustei as regras de negócio |
+| Estilo e responsividade | claude (Anthropic) — claude Sonnet 5.5 | Gerar o `style.css` e desenvolver a estilização inicial para o computador e o celular. | filtrei estilizações desnecessárias e realizei testes nos dois formatos de tela  |
+| README | claude (Anthropic) — claude Sonnet 5.5 | adaptar meus textos para uma apresentação mais organizada e adequada ao README | conferi a estrutura, a formatação e o conteúdo do documento |
