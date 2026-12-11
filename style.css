@@ -66,7 +66,19 @@ main {
 
 .texto-licao { max-width: 65ch; }
 
-/* .ilustracao {
+/* Ilustração (img ou bloco colorido) */
+.licao img,
+.ilustracao {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+}
+
+/* Apenas uma marcação indicando onde a ilustração ficará */
+.ilustracao {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -76,18 +88,6 @@ main {
   font-size: 0.9rem;
   color: #475569;
   border: 2px dashed #94A3B8;
-} */
-
-
-
-/* Ilustração */
-.licao img{
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  margin-bottom: 1rem;
-  border-radius: 0.5rem;
 }
 
 /* ---------- Quiz ---------- */
