@@ -72,15 +72,16 @@
 
         </section>
 
-        <section id="resultado" hidden>
+        <section id="resultado" aria-labelledby="titulo-resultado" hidden>
 
-            <h2>Quiz concluído!</h2>
+            <h2 id="titulo-resultado" tabindex="-1">Quiz concluído!</h2>
 
             <p id="pontuacao"></p>
-
-            <button id="refazer">
-                Refazer o quiz
-            </button>
+            
+            <ul id="resumo"></ul>
+            <button id="continuar" type="button">Continuar a trilha</button>
+            <p id="aviso-trilha" role="status"></p>
+            <button id="refazer" type="button">Refazer o quiz</button>
 
         </section>
 

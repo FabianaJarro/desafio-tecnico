@@ -45,21 +45,28 @@ const progresso = document.getElementById("progresso")
 const perguntaContainer = document.getElementById("pergunta-container")
 const feedback = document.getElementById("feedback")
 const botaoProximo = document.getElementById("proximo")
+
 const telaResultado = document.getElementById("resultado")
+const tituloResultado= document.getElementById("titulo-resultado")
 const pontuacao = document.getElementById("pontuacao")
+const resumo=document.getElementById("resumo")
+const botaoContinuar = document.getElementById("continuar");
+const avisoTrilha = document.getElementById("aviso-trilha")
 const botaoRefazer = document.getElementById("refazer")
 
 const licao = document.getElementById("licao")
 const quiz = document.getElementById("quiz")
 
 let acertos = 0;
+let perguntaAtual= 0
+let resultados=[]
 
 
 
 function mostraPergunta() {
-  const pergunta = perguntas[0]
+  const pergunta = perguntas[perguntaAtual]
 
-  progresso.textContent = `Pergunta ${[0] + 1} de ${perguntas.length}`;
+  progresso.textContent = `Pergunta ${{perguntaAtual} + 1} de ${perguntas.length}`;
 
   feedback.textContent =""
   feedback.className =""
@@ -72,39 +79,86 @@ function mostraPergunta() {
   const legend = document.createElement("legend");
   legend.textContent = pergunta.pergunta;
 
-  fieldset.appendChild(legend);
+  fieldset.appendChild(legend)
 
 
 
   //fazer um forEach, percorrendo as alternativas
   pergunta.alternativas.forEach(function(alternativa, indice) {
 
-    const input = document.createElement("input");
+    const botao = document.createElement("button");
+    botao.type = "button"
+    botao.className = "alternativa"
+    botao.textContent = `${String.fromCharCode(97 + indice)}) ${alternativa}` // a) b) c)
 
-    input.type = "radio";
-    input.name = "resposta";
-    input.id = `resposta-${indice}`;
-    input.value = indice
+    botao.addEventListener("click", function () {
+      verificarResposta(indice, botao)
+    })
 
-    const label = document.createElement("label");
+    fieldset.appendChild(botao)
+  });
 
-    label.htmlFor = input.id;
-    label.textContent = alternativa;
-
-    //verifica a resposta que foi escolhida
-    input.addEventListener("change", function() {
-        verificarResposta(indice, input);
-      });
-
-    fieldset.appendChild(input);
-    fieldset.appendChild(label);
-
-    });
-
-    perguntaContainer.appendChild(fieldset);
+    perguntaContainer.appendChild(fieldset)
 }
 
-//verificar se a resposta está correta, avaçar as perguntas
+//verificar se a resposta está correta
+function verificarResposta(indiceEscolhido, botaoEscolhido) {
+
+    const pergunta = perguntas[perguntaAtual]
+    const acertou = indiceEscolhido === pergunta.respostaCorreta
+
+    const botoes = perguntaContainer.querySelectorAll(".alternativa")
+
+    botoes.forEach(function (botao, indice) {
+    botao.disabled = true
+
+    if (indice === pergunta.respostaCorreta) {
+      botao.classList.add("correta")
+    }
+  });
+
+  if (!acertou) {
+    botaoEscolhido.classList.add("errada")
+  }
+
+  resultados.push(acertou);
+
+  if (acertou) {
+    acertos++
+    feedback.textContent = pergunta.mensagemAcerto
+    feedback.className = "feedback-acerto"
+  } else {
+    feedback.textContent = pergunta.mensagemErro
+    feedback.className = "feedback-erro"
+  }
+
+  botaoProximo.textContent =
+    perguntaAtual === perguntas.length - 1 ? "Ver resultado" : "Próxima pergunta"
+
+  botaoProximo.hidden = false
+
+  botaoProximo.focus()
+}
+
+
+//avança
+botaoProximo.addEventListener ("click", function () {
+  if (perguntaAtual< perguntas.length - 1) {
+    perguntaAtual++;
+    mostraPergunta();
+    perguntaContainer.querySelector(".alternativa").focus();
+  } else {
+    mostraResultado();
+  }
+});
+
+
+
+mostraPergunta();
+
+//mostra as perguntas
+//vericar se as respoostas estão certas -
+//avançar as perguntas - 
 //mostrar a tela do resultado
 //ainda tem que dar pra refazer o quiz
 
