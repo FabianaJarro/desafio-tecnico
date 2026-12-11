@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de microlição e relatório de testes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>EduMind$</h1>
+        <p>Trilha: Finanças pessoais</p>
+    </header>
+
+    <main>
+
+        <section class="licao">
+            <h2>Necessidade ou desejo?</h2>
+
+            <div class="texto-licao">
+
+                <p>
+                    Necessidades são aquilo de que você precisa
+                    para viver e estudar: alimentação, transporte
+                    para a escola, material escolar, remédios.
+                    Desejos são coisas que deixam a vida mais
+                    gostosa, mas que podem esperar: um tênis de
+                    marca, um fone novo, um lanche fora de casa.
+                </p>
+
+                <p>
+                    A mesma coisa pode ser necessidade para
+                    uma pessoa e desejo para outra. Um celular
+                    simples pode ser necessário para estudar;
+                    trocar de celular só porque saiu um modelo
+                    novo é um desejo.
+                </p>
+
+                <p>
+                    Antes de comprar, faça duas perguntas:
+                    "Eu preciso disso agora?" e
+                    "O que acontece se eu esperar?".
+                    Esperar 48 horas antes de uma compra por
+                    impulso ajuda a decidir melhor e a guardar
+                    dinheiro para o que importa.
+                </p>
+            </div>
+
+
+        </section>
+
+        <section class="quiz" aria-labelledby="titulo-quiz">
+            <h2>Vamos praticar?</h2>
+
+            <h2 id="titulo-quiz">Vamos praticar?</h2>
+
+            <p id="progresso"></p>
+
+            <div id="pergunta-container">
+            </div>
+
+            <div id="feedback" role="status" aria-live="polite">
+            </div>
+
+            <button id="proximo" type="button" hidden>
+                Próxima pergunta
+            </button>
+
+        </section>
+
+        <section id="resultado" hidden>
+
+            <h2>Quiz concluído!</h2>
+
+            <p id="pontuacao"></p>
+
+            <button id="refazer">
+                Refazer o quiz
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p> Projeto EduMind$- Desafio técnico</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
