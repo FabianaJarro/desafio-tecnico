@@ -196,3 +196,4 @@ mostraPergunta();
 //mostrar a tela do resultado
 //ainda tem que dar pra refazer o quiz
 
+

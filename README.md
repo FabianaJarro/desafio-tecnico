@@ -30,7 +30,7 @@ img/ilustracao.svg  ilustração da lição
 - **Ilustração:**  não incluí uma ilustração nesta entrega, priorizei o quiz, a acessibilidade e o relatório de testes dentro do tempo disponível. Se houvesse, ela ficaria entre o título e o texto da lição, com o `alt` descritivo.
 - **Sem armazenamento de dados:** nada é salvo; o quiz recomeça ao recarregar a página.
 
-## 3. Acessibilidade (Parte 2)
+## 3. Acessibilidade 
 
 Lista do que foi feito na tela:
 
@@ -49,7 +49,7 @@ Lista do que foi feito na tela:
 - Layout responsivo com `meta viewport`, tamanhos em `rem` e imagem que se ajusta à largura.
 - Respeito à preferência de movimento reduzido (`prefers-reduced-motion`).
 
-## 4. Relatório de testes (Parte 3)
+## 4. Relatório de testes 
 
 Página testada: `pagina_teste.html` ("Simulador de meta de poupança").
 
