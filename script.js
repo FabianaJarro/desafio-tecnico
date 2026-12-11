@@ -1,4 +1,6 @@
 const perguntas = [
+  //as alternativas certas, em todas, é a B
+
   {
     pergunta: "Qual destes itens é uma necessidade para o Lucas?",
     alternativas: [
@@ -34,4 +36,75 @@ const perguntas = [
     mensagemAcerto: "Muito bem! Primeiro a necessidade, depois o desejo.",
     mensagemErro: "Ainda não. A condução é uma necessidade e vem antes do lanche."
   }
-];
+]
+
+//conectar o js ao html
+
+
+const progresso = document.getElementById("progresso")
+const perguntaContainer = document.getElementById("pergunta-container")
+const feedback = document.getElementById("feedback")
+const botaoProximo = document.getElementById("proximo")
+const telaResultado = document.getElementById("resultado")
+const pontuacao = document.getElementById("pontuacao")
+const botaoRefazer = document.getElementById("refazer")
+
+const licao = document.getElementById("licao")
+const quiz = document.getElementById("quiz")
+
+let acertos = 0;
+
+
+
+function mostraPergunta() {
+  const pergunta = perguntas[0]
+
+  progresso.textContent = `Pergunta ${[0] + 1} de ${perguntas.length}`;
+
+  feedback.textContent =""
+  feedback.className =""
+
+  botaoProximo.hidden=true
+  perguntaContainer.innerHTML=""
+  
+  //alternativas
+  const fieldset = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = pergunta.pergunta;
+
+  fieldset.appendChild(legend);
+
+
+
+  //fazer um forEach, percorrendo as alternativas
+  pergunta.alternativas.forEach(function(alternativa, indice) {
+
+    const input = document.createElement("input");
+
+    input.type = "radio";
+    input.name = "resposta";
+    input.id = `resposta-${indice}`;
+    input.value = indice
+
+    const label = document.createElement("label");
+
+    label.htmlFor = input.id;
+    label.textContent = alternativa;
+
+    //verifica a resposta que foi escolhida
+    input.addEventListener("change", function() {
+        verificarResposta(indice, input);
+      });
+
+    fieldset.appendChild(input);
+    fieldset.appendChild(label);
+
+    });
+
+    perguntaContainer.appendChild(fieldset);
+}
+
+//verificar se a resposta está correta, avaçar as perguntas
+//mostrar a tela do resultado
+//ainda tem que dar pra refazer o quiz
+

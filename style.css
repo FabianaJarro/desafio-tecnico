@@ -117,6 +117,46 @@ footer {
     font-size: 14px;
 }
 
+
+/* alternativas do quiz */
+
+fieldset {
+    border: none;
+    margin-top: 16px;
+}
+
+legend {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+fieldset input[type="radio"] {
+    width: auto;
+    margin: 12px 8px 12px 0;
+    cursor: pointer;
+}
+
+fieldset label {
+    display: inline;
+    cursor: pointer;
+    line-height: 2;
+}
+
+fieldset input:focus-visible + label {
+    outline: 2px solid #0f766e;
+    outline-offset: 4px;
+}
+
+.feedback-acerto {
+    color: #166534;
+}
+
+.feedback-erro {
+    color: #b91c1c;
+}
+
+
 /* responsibilidade */
 
 @media (max-width: 600px) {
