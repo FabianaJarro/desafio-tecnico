@@ -13,7 +13,6 @@ Estrutura:
 index.html        estrutura da tela
 style.css         estilos (layout do computador como base, ajustes para celular)
 script.js         dados do quiz e lógica
-img/ilustracao.svg  ilustração da lição
 
 ```
 
