@@ -153,6 +153,40 @@ botaoProximo.addEventListener ("click", function () {
 });
 
 
+//resultado
+function mostraResultado() {
+  licao.hidden = true
+  quiz.hidden = true
+  telaResultado.hidden = false
+
+  pontuacao.textContent = `${acertos} de ${perguntas.length} acertos no quiz`
+
+  resumo.innerHTML = "";
+  resultados.forEach(function (acertou, indice) {
+    const item = document.createElement("li");
+    item.textContent = `Pergunta ${indice + 1}: ${acertou ? "acertou" : "errou"}`
+    resumo.appendChild(item);
+  })
+
+  avisoTrilha.textContent = ""
+  tituloResultado.focus();
+}
+
+
+//refazer
+botaoRefazer.addEventListener("click", function () {
+  perguntaAtual = 0;
+  acertos = 0;
+  resultados = [];
+
+  telaResultado.hidden = true;
+  licao.hidden = false;
+  quiz.hidden = false;
+
+  mostraPergunta();
+  perguntaContainer.querySelector(".alternativa").focus();
+});
+
 
 mostraPergunta();
 
