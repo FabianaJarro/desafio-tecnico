@@ -50,14 +50,14 @@ const telaResultado = document.getElementById("resultado")
 const tituloResultado= document.getElementById("titulo-resultado")
 const pontuacao = document.getElementById("pontuacao")
 const resumo=document.getElementById("resumo")
-const botaoContinuar = document.getElementById("continuar");
+const botaoContinuar = document.getElementById("continuar")
 const avisoTrilha = document.getElementById("aviso-trilha")
 const botaoRefazer = document.getElementById("refazer")
 
 const licao = document.getElementById("licao")
 const quiz = document.getElementById("quiz")
 
-let acertos = 0;
+let acertos = 0
 let perguntaAtual= 0
 let resultados=[]
 
@@ -66,7 +66,7 @@ let resultados=[]
 function mostraPergunta() {
   const pergunta = perguntas[perguntaAtual]
 
-  progresso.textContent = `Pergunta ${{perguntaAtual} + 1} de ${perguntas.length}`;
+  progresso.textContent = `Pergunta ${{perguntaAtual} + 1} de ${perguntas.length}`
 
   feedback.textContent =""
   feedback.className =""
@@ -75,9 +75,9 @@ function mostraPergunta() {
   perguntaContainer.innerHTML=""
   
   //alternativas
-  const fieldset = document.createElement("fieldset");
-  const legend = document.createElement("legend");
-  legend.textContent = pergunta.pergunta;
+  const fieldset = document.createElement("fieldset")
+  const legend = document.createElement("legend")
+  legend.textContent = pergunta.pergunta
 
   fieldset.appendChild(legend)
 
@@ -86,7 +86,7 @@ function mostraPergunta() {
   //fazer um forEach, percorrendo as alternativas
   pergunta.alternativas.forEach(function(alternativa, indice) {
 
-    const botao = document.createElement("button");
+    const botao = document.createElement("button")
     botao.type = "button"
     botao.className = "alternativa"
     botao.textContent = `${String.fromCharCode(97 + indice)}) ${alternativa}` // a) b) c)
@@ -96,7 +96,7 @@ function mostraPergunta() {
     })
 
     fieldset.appendChild(botao)
-  });
+  })
 
     perguntaContainer.appendChild(fieldset)
 }
@@ -115,13 +115,13 @@ function verificarResposta(indiceEscolhido, botaoEscolhido) {
     if (indice === pergunta.respostaCorreta) {
       botao.classList.add("correta")
     }
-  });
+  })
 
   if (!acertou) {
     botaoEscolhido.classList.add("errada")
   }
 
-  resultados.push(acertou);
+  resultados.push(acertou)
 
   if (acertou) {
     acertos++
@@ -144,13 +144,13 @@ function verificarResposta(indiceEscolhido, botaoEscolhido) {
 //avança
 botaoProximo.addEventListener ("click", function () {
   if (perguntaAtual< perguntas.length - 1) {
-    perguntaAtual++;
-    mostraPergunta();
-    perguntaContainer.querySelector(".alternativa").focus();
+    perguntaAtual++
+    mostraPergunta()
+    perguntaContainer.querySelector(".alternativa").focus()
   } else {
-    mostraResultado();
+    mostraResultado()
   }
-});
+})
 
 
 //resultado
@@ -161,34 +161,39 @@ function mostraResultado() {
 
   pontuacao.textContent = `${acertos} de ${perguntas.length} acertos no quiz`
 
-  resumo.innerHTML = "";
+  resumo.innerHTML = ""
   resultados.forEach(function (acertou, indice) {
-    const item = document.createElement("li");
+    const item = document.createElement("li")
     item.textContent = `Pergunta ${indice + 1}: ${acertou ? "acertou" : "errou"}`
-    resumo.appendChild(item);
+    resumo.appendChild(item)
   })
 
   avisoTrilha.textContent = ""
-  tituloResultado.focus();
+  tituloResultado.focus()
 }
 
 
 //refazer
 botaoRefazer.addEventListener("click", function () {
-  perguntaAtual = 0;
-  acertos = 0;
-  resultados = [];
+  perguntaAtual = 0
+  acertos = 0
+  resultados = []
 
-  telaResultado.hidden = true;
-  licao.hidden = false;
-  quiz.hidden = false;
+  telaResultado.hidden = true
+  licao.hidden = false
+  quiz.hidden = false
 
-  mostraPergunta();
-  perguntaContainer.querySelector(".alternativa").focus();
-});
+  mostraPergunta()
+  perguntaContainer.querySelector(".alternativa").focus()
+})
+
+//opção de continuar
+botaoContinuar.addEventListener("click", function () {
+  avisoTrilha.textContent = "aqui o app abriria a lição 4"
+})
 
 
-mostraPergunta();
+mostraPergunta()
 
 //mostra as perguntas
 //vericar se as respoostas estão certas -
